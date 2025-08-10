@@ -1,31 +1,30 @@
-import React, { useState } from 'react';
-import Heatmap from './components/Heatmap';
-import './App.css';
+import { useState } from "react";
+import Heatmap from "./components/Heatmap";
 
-export default function App() {
-  const [username, setUsername] = useState('');
-  const [submittedUsername, setSubmittedUsername] = useState('');
+function App() {
+  const [username, setUsername] = useState("");
+  const [submittedUser, setSubmittedUser] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmittedUsername(username.trim());
+    setSubmittedUser(username.trim());
   };
 
   return (
-    <div className="app">
+    <div style={{ textAlign: "center", padding: "2rem" }}>
       <h1>GitHub Heatmap Viewer</h1>
-
-      <form onSubmit={handleSubmit} className="form">
+      <form onSubmit={handleSubmit}>
         <input
-          type="text"
-          placeholder="Enter GitHub username"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
+          placeholder="Enter GitHub username"
         />
         <button type="submit">Get Heatmap</button>
       </form>
 
-      {submittedUsername && <Heatmap username={submittedUsername} />}
+      {submittedUser && <Heatmap username={submittedUser} />}
     </div>
   );
 }
+
+export default App;
